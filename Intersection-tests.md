@@ -20,6 +20,6 @@ Notes on intersection tests with applicative pseudocode
     ray-slab (Ray o d) (Slab axis min max) =
         if d is parallel to axis
         then if min <= axis dot o <= max then (-infinity, +infinity) else (+infinity,-infinity)
-        else rearrange ( extractT $ ray-plane (Ray o d) (Plane axis axis dot min)
-                       , extractT $ ray-plane (Ray o d) (Plane axis axis dot max) ) where
+        else rearrange ( extractT $ ray-plane (Ray o d) (Plane axis (axis dot min))
+                       , extractT $ ray-plane (Ray o d) (Plane axis (axis dot max)) ) where
                 rearrange (a, b) = if a < b then (a, b) else (b, a)
