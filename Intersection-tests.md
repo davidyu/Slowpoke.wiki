@@ -2,6 +2,7 @@ Notes on intersection tests with applicative pseudocode
 
 ####Ray-AABB
 
+```haskell
     ray-AABB ray (AABB xmin xmax ymin ymax zmin zmax) =
         augment $ resolve [ ray-slab ray (Slab xaxis xmin xmax)
                           , ray-slab ray (Slab yaxis ymin ymax)
@@ -23,3 +24,4 @@ Notes on intersection tests with applicative pseudocode
         else rearrange ( extractT $ ray-plane (Ray o d) (Plane axis (axis dot min))
                        , extractT $ ray-plane (Ray o d) (Plane axis (axis dot max)) ) where
                 rearrange (a, b) = if a < b then (a, b) else (b, a)
+```
